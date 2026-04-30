@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contacto - Ponte en contacto con TecnoCore, tu empresa de soluciones informáticas">
+    <meta name="author" content="Lucas Herrero García">
+    <title>TecnoCore - Contacto</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="icon" type="image/png" href="fotos/favicon.png">
+</head>
+<body>
+
+    <div id="contenedor">
+
+        <!-- ================================================
+             CABECERA PRINCIPAL
+             ================================================ -->
+        <header id="cabecera-principal">
+            <div id="logo-area">
+                <h1><span class="logo-tecno">Tecno</span><span class="logo-core">Core</span></h1>
+                <p class="eslogan">Soluciones Informáticas</p>
+            </div>
+            <div id="info-contacto-header">
+                <p>&#9742; 91 234 56 78</p>
+                <p>&#9993; info@tecnocore.es</p>
+                <div class="redes-sociales">
+                    <a href="#" title="LinkedIn">in</a>
+                    <a href="#" title="Twitter">Tw</a>
+                    <a href="#" title="Facebook">Fb</a>
+                    <a href="#" title="GitHub">Git</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================================================
+             NAVEGACIÓN PRINCIPAL
+             ================================================ -->
+        <nav id="menu-principal">
+            <ul>
+                <li>
+                    <a href="index.html">Inicio</a>
+                </li>
+                <li>
+                    <a href="#">Noticias</a>
+                    <ul class="submenu">
+                        <li><a href="#">Últimas noticias</a></li>
+                        <li><a href="#">Sector tecnológico</a></li>
+                        <li><a href="#">Ciberseguridad</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="quienes-somos.html">Quiénes somos</a>
+                </li>
+                <li>
+                    <a href="#">Publicaciones</a>
+                    <ul class="submenu">
+                        <li><a href="#">Blog técnico</a></li>
+                        <li><a href="#">Guías y manuales</a></li>
+                        <li><a href="#">Casos de éxito</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="areas-actuacion.html">Áreas de actuación</a>
+                </li>
+                <li>
+                    <a href="#">Localización</a>
+                    <ul class="submenu">
+                        <li><a href="#">Sede Madrid</a></li>
+                        <li><a href="#">Sede Barcelona</a></li>
+                        <li><a href="#">Cómo llegar</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="contacto.html" class="activo">Contacto</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- ================================================
+             ZONA DE CONTENIDO PRINCIPAL
+             ================================================ -->
+        <div id="contenido-principal">
+
+            <section id="seccion-principal">
+
+                <!-- Cabecera interior -->
+                <header class="cabecera-interior">
+                    <h2>Formulario de contacto</h2>
+                    <p>Rellena el formulario y nos pondremos en contacto contigo lo antes posible</p>
+                </header>
+
+                <!-- Ruta de navegación -->
+                <nav class="ruta-nav">
+                    <a href="index.html">Inicio</a>
+                    <span>&rsaquo;</span>
+                    <a href="contacto.html">Contacto</a>
+                </nav>
+
+                <!-- =============================================
+                     FORMULARIO DE CONTACTO
+                     Incluye TODOS los elementos HTML5 de formulario
+                     ============================================= -->
+                <div id="formulario-contacto">
+
+                    <h2 class="titulo-pagina">Ponte en contacto con nosotros</h2>
+
+                    <!-- CAMPO OCULTO (input type="hidden") -->
+                    <!-- Nota: Los campos hidden no se ven en la página -->
+
+                    <form class="formulario" action="#" method="post" enctype="multipart/form-data" novalidate>
+
+                        <!-- Campo oculto con información del origen -->
+                        <input type="hidden" name="origen" value="pagina-contacto">
+                        <input type="hidden" name="version" value="1.0">
+
+                        <!-- ==========================================
+                             FIELDSET 1: DATOS PERSONALES
+                             ========================================== -->
+                        <fieldset>
+                            <legend>&#128100; Datos personales</legend>
+
+                            <!-- Nombre y Apellidos -->
+                            <div class="grupo-campo">
+                                <div class="campo">
+                                    <label for="nombre">
+                                        Nombre <span class="requerido">*</span>
+                                    </label>
+                                    <!-- input type="text" -->
+                                    <input
+                                        type="text"
+                                        id="nombre"
+                                        name="nombre"
+                                        placeholder="Escribe tu nombre"
+                                        maxlength="50"
+                                        required
+                                    >
+                                </div>
+                                <div class="campo">
+                                    <label for="apellidos">
+                                        Apellidos <span class="requerido">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="apellidos"
+                                        name="apellidos"
+                                        placeholder="Escribe tus apellidos"
+                                        maxlength="100"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- DNI/NIF -->
+                            <div class="grupo-campo">
+                                <div class="campo">
+                                    <label for="dni">DNI / NIF</label>
+                                    <input
+                                        type="text"
+                                        id="dni"
+                                        name="dni"
+                                        placeholder="12345678A"
+                                        pattern="[0-9]{8}[A-Za-z]"
+                                        maxlength="9"
+                                    >
+                                </div>
+                                <!-- Fecha de nacimiento: input type="date" -->
+                                <div class="campo">
+                                    <label for="fecha-nacimiento">Fecha de nacimiento</label>
+                                    <input
+                                        type="date"
+                                        id="fecha-nacimiento"
+                                        name="fecha_nacimiento"
+                                        min="1940-01-01"
+                                        max="2007-12-31"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Contraseña: input type="password" -->
+                            <div class="grupo-campo">
+                                <div class="campo">
+                                    <label for="contrasena">
+                                        Contraseña de acceso <span class="requerido">*</span>
+                                    </label>
+                                    <input
+                                        type="password"
+                                        id="contrasena"
+                                        name="contrasena"
+                                        placeholder="Mínimo 8 caracteres"
+                                        minlength="8"
+                                        required
+                                    >
+                                </div>
+                                <div class="campo">
+                                    <label for="confirmar-contrasena">
+                                        Confirmar contraseña <span class="requerido">*</span>
+                                    </label>
+                                    <input
+                                        type="password"
+                                        id="confirmar-contrasena"
+                                        name="confirmar_contrasena"
+                                        placeholder="Repite la contraseña"
+                                        minlength="8"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                        </fieldset>
+
+                        <!-- ==========================================
+                             FIELDSET 2: DATOS DE CONTACTO
+                             ========================================== -->
+                        <fieldset>
+                            <legend>&#128222; Datos de contacto</legend>
+
+                            <!-- Email: input type="email" -->
+                            <div class="grupo-campo">
+                                <div class="campo">
+                                    <label for="email">
+                                        Correo electrónico <span class="requerido">*</span>
+                                    </label>
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        placeholder="tu@correo.com"
+                                        required
+                                    >
+                                </div>
+                                <!-- Teléfono: input type="tel" -->
+                                <div class="campo">
+                                    <label for="telefono">
+                                        Teléfono <span class="requerido">*</span>
+                                    </label>
+                                    <input
+                                        type="tel"
+                                        id="telefono"
+                                        name="telefono"
+                                        placeholder="600 123 456"
+                                        pattern="[0-9]{9}"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Sitio web: input type="url" -->
+                            <div class="grupo-campo">
+                                <div class="campo">
+                                    <label for="sitio-web">Sitio web de tu empresa</label>
+                                    <input
+                                        type="url"
+                                        id="sitio-web"
+                                        name="sitio_web"
+                                        placeholder="https://www.tuempresa.com"
+                                    >
+                                </div>
+                                <!-- Hora preferida de contacto: input type="time" -->
+                                <div class="campo">
+                                    <label for="hora-contacto">Hora preferida de contacto</label>
+                                    <input
+                                        type="time"
+                                        id="hora-contacto"
+                                        name="hora_contacto"
+                                        min="09:00"
+                                        max="18:00"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Domicilio -->
+                            <div class="campo-completo">
+                                <label for="domicilio">Dirección postal</label>
+                                <input
+                                    type="text"
+                                    id="domicilio"
+                                    name="domicilio"
+                                    placeholder="Calle, número, piso..."
+                                >
+                            </div>
+
+                            <!-- Ciudad con lista de sugerencias (datalist) -->
+                            <div class="grupo-campo">
+                                <div class="campo">
+                                    <label for="ciudad">Ciudad</label>
+                                    <!-- input con datalist -->
+                                    <input
+                                        type="text"
+                                        id="ciudad"
+                                        name="ciudad"
+                                        list="lista-ciudades"
+                                        placeholder="Escribe o elige tu ciudad"
+                                    >
+                                    <!-- datalist - lista de opciones sugeridas -->
+                                    <datalist id="lista-ciudades">
+                                        <option value="Madrid">
+                                        <option value="Barcelona">
+                                        <option value="Valencia">
+                                        <option value="Sevilla">
+                                        <option value="Zaragoza">
+                                        <option value="Málaga">
+                                        <option value="Murcia">
+                                        <option value="Palma de Mallorca">
+                                        <option value="Bilbao">
+                                        <option value="Alicante">
+                                    </datalist>
+                                </div>
+                                <!-- Código postal: input type="number" -->
+                                <div class="campo">
+                                    <label for="codigo-postal">Código postal</label>
+                                    <input
+                                        type="number"
+                                        id="codigo-postal"
+                                        name="codigo_postal"
+                                        placeholder="28000"
+                                        min="01000"
+                                        max="52999"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Provincia con select -->
+                            <div class="grupo-campo">
+                                <div class="campo">
+                                    <label for="provincia">Provincia</label>
+                                    <!-- select con optgroup -->
+                                    <select id="provincia" name="provincia">
+                                        <option value="">-- Selecciona una provincia --</option>
+                                        <optgroup label="Comunidad de Madrid">
+                                            <option value="madrid">Madrid</option>
+                                        </optgroup>
+                                        <optgroup label="Comunidad Valenciana">
+                                            <option value="alicante">Alicante</option>
+                                            <option value="castellon">Castellón</option>
+                                            <option value="valencia">Valencia</option>
+                                        </optgroup>
+                                        <optgroup label="Cataluña">
+                                            <option value="barcelona">Barcelona</option>
+                                            <option value="girona">Girona</option>
+                                            <option value="lleida">Lleida</option>
+                                            <option value="tarragona">Tarragona</option>
+                                        </optgroup>
+                                        <optgroup label="Andalucía">
+                                            <option value="sevilla">Sevilla</option>
+                                            <option value="malaga">Málaga</option>
+                                            <option value="granada">Granada</option>
+                                            <option value="cordoba">Córdoba</option>
+                                        </optgroup>
+                                        <optgroup label="Otras provincias">
+                                            <option value="zaragoza">Zaragoza</option>
+                                            <option value="bilbao">Bilbao</option>
+                                            <option value="murcia">Murcia</option>
+                                            <option value="valladolid">Valladolid</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+                                <div class="campo">
+                                    <label for="pais">País</label>
+                                    <select id="pais" name="pais">
+                                        <option value="es" selected>España</option>
+                                        <option value="pt">Portugal</option>
+                                        <option value="fr">Francia</option>
+                                        <option value="de">Alemania</option>
+                                        <option value="it">Italia</option>
+                                        <option value="uk">Reino Unido</option>
+                                        <option value="otro">Otro</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </fieldset>
+
+                        <!-- ==========================================
+                             FIELDSET 3: DATOS DE LA EMPRESA
+                             ========================================== -->
+                        <fieldset>
+                            <legend>&#127970; Datos de la empresa</legend>
+
+                            <div class="grupo-campo">
+                                <div class="campo">
+                                    <label for="empresa">Nombre de la empresa</label>
+                                    <input
+                                        type="text"
+                                        id="empresa"
+                                        name="empresa"
+                                        placeholder="Nombre de tu empresa"
+                                    >
+                                </div>
+                                <!-- Número de empleados: input type="number" -->
+                                <div class="campo">
+                                    <label for="num-empleados">Número de empleados</label>
+                                    <input
+                                        type="number"
+                                        id="num-empleados"
+                                        name="num_empleados"
+                                        placeholder="Ej: 25"
+                                        min="1"
+                                        max="10000"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Sector de la empresa -->
+                            <div class="campo-completo">
+                                <label for="sector">Sector de actividad</label>
+                                <select id="sector" name="sector">
+                                    <option value="">-- Selecciona el sector --</option>
+                                    <option value="tecnologia">Tecnología / Informática</option>
+                                    <option value="banca">Banca y Seguros</option>
+                                    <option value="industria">Industria y Manufactura</option>
+                                    <option value="hosteleria">Hostelería y Turismo</option>
+                                    <option value="educacion">Educación</option>
+                                    <option value="sanidad">Sanidad</option>
+                                    <option value="administracion">Administración Pública</option>
+                                    <option value="comercio">Comercio y Distribución</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+
+                            <!-- Tipo de cliente: radio buttons -->
+                            <div class="campo-completo">
+                                <label>Tipo de cliente <span class="requerido">*</span></label>
+                                <div class="opciones-radio">
+                                    <label class="opcion-radio">
+                                        <!-- input type="radio" -->
+                                        <input type="radio" name="tipo_cliente" value="empresa" required>
+                                        Empresa
+                                    </label>
+                                    <label class="opcion-radio">
+                                        <input type="radio" name="tipo_cliente" value="autonomo">
+                                        Autónomo
+                                    </label>
+                                    <label class="opcion-radio">
+                                        <input type="radio" name="tipo_cliente" value="particular">
+                                        Particular
+                                    </label>
+                                    <label class="opcion-radio">
+                                        <input type="radio" name="tipo_cliente" value="administracion">
+                                        Administración pública
+                                    </label>
+                                </div>
+                            </div>
+
+                        </fieldset>
+
+                        <!-- ==========================================
+                             FIELDSET 4: MOTIVO DE CONTACTO
+                             ========================================== -->
+                        <fieldset>
+                            <legend>&#128172; Motivo de contacto</legend>
+
+                            <!-- Servicios de interés: checkboxes -->
+                            <div class="campo-completo">
+                                <label>Servicios de interés (selecciona los que apliquen)</label>
+                                <div class="opciones-check">
+                                    <label class="opcion-check">
+                                        <!-- input type="checkbox" -->
+                                        <input type="checkbox" name="servicio[]" value="sistemas">
+                                        Administración de sistemas
+                                    </label>
+                                    <label class="opcion-check">
+                                        <input type="checkbox" name="servicio[]" value="redes">
+                                        Redes corporativas
+                                    </label>
+                                    <label class="opcion-check">
+                                        <input type="checkbox" name="servicio[]" value="seguridad">
+                                        Ciberseguridad
+                                    </label>
+                                    <label class="opcion-check">
+                                        <input type="checkbox" name="servicio[]" value="cloud">
+                                        Soluciones cloud
+                                    </label>
+                                    <label class="opcion-check">
+                                        <input type="checkbox" name="servicio[]" value="backup">
+                                        Backup y recuperación
+                                    </label>
+                                    <label class="opcion-check">
+                                        <input type="checkbox" name="servicio[]" value="soporte">
+                                        Soporte técnico
+                                    </label>
+                                    <label class="opcion-check">
+                                        <input type="checkbox" name="servicio[]" value="virtualizacion">
+                                        Virtualización
+                                    </label>
+                                    <label class="opcion-check">
+                                        <input type="checkbox" name="servicio[]" value="consultoria">
+                                        Consultoría TI
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Búsqueda de servicio con input type="search" -->
+                            <div class="campo-completo">
+                                <label for="buscar-servicio">Buscar un servicio específico</label>
+                                <input
+                                    type="search"
+                                    id="buscar-servicio"
+                                    name="buscar_servicio"
+                                    placeholder="Escribe el servicio que necesitas..."
+                                >
+                            </div>
+
+                            <!-- Presupuesto aproximado: range + output -->
+                            <div class="campo-completo">
+                                <label for="presupuesto">
+                                    Presupuesto mensual aproximado (€):
+                                    <output id="valor-presupuesto" for="presupuesto">500</output>
+                                </label>
+                                <!-- input type="range" -->
+                                <input
+                                    type="range"
+                                    id="presupuesto"
+                                    name="presupuesto"
+                                    min="100"
+                                    max="5000"
+                                    step="100"
+                                    value="500"
+                                    oninput="document.getElementById('valor-presupuesto').value = this.value + ' €'"
+                                >
+                                <small>Rango: de 100 € a 5.000 € mensuales</small>
+                            </div>
+
+                            <!-- Color corporativo: input type="color" -->
+                            <div class="grupo-campo">
+                                <div class="campo">
+                                    <label for="color-corporativo">Color corporativo de tu empresa</label>
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <input
+                                            type="color"
+                                            id="color-corporativo"
+                                            name="color_corporativo"
+                                            value="#1a3a5c"
+                                        >
+                                        <span style="font-size:0.85em; color: #7f8c8d;">Selecciona el color de tu identidad corporativa</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mensaje: textarea -->
+                            <div class="campo-completo">
+                                <label for="mensaje">
+                                    Mensaje <span class="requerido">*</span>
+                                </label>
+                                <textarea
+                                    id="mensaje"
+                                    name="mensaje"
+                                    placeholder="Describe tu consulta o necesidad con el máximo detalle posible..."
+                                    minlength="20"
+                                    maxlength="2000"
+                                    required
+                                ></textarea>
+                                <small>Mínimo 20 caracteres. Máximo 2.000 caracteres.</small>
+                            </div>
+
+                        </fieldset>
+
+                        <!-- ==========================================
+                             FIELDSET 5: DOCUMENTACIÓN Y ARCHIVOS
+                             ========================================== -->
+                        <fieldset>
+                            <legend>&#128196; Documentación adjunta</legend>
+
+                            <!-- input type="file" -->
+                            <div class="campo-completo">
+                                <label for="archivo">Adjuntar documentos (PDF, DOC, imágenes)</label>
+                                <input
+                                    type="file"
+                                    id="archivo"
+                                    name="archivo"
+                                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                                    multiple
+                                >
+                                <small>Formatos permitidos: PDF, DOC, DOCX, JPG, PNG. Tamaño máximo: 10 MB por archivo.</small>
+                            </div>
+
+                            <!-- Fecha preferida de reunión: input type="date" -->
+                            <div class="grupo-campo">
+                                <div class="campo">
+                                    <label for="fecha-reunion">Fecha preferida para reunión</label>
+                                    <input
+                                        type="date"
+                                        id="fecha-reunion"
+                                        name="fecha_reunion"
+                                        min="2025-01-01"
+                                    >
+                                </div>
+                                <div class="campo">
+                                    <label for="hora-reunion">Hora preferida para reunión</label>
+                                    <input
+                                        type="time"
+                                        id="hora-reunion"
+                                        name="hora_reunion"
+                                        min="09:00"
+                                        max="18:00"
+                                        step="1800"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Indicadores de progreso y medidor -->
+                            <div class="campo-medidor">
+                                <label for="satisfaccion">Nivel de satisfacción con su proveedor actual</label>
+                                <!-- meter - nivel/valoración -->
+                                <meter
+                                    id="satisfaccion"
+                                    name="satisfaccion"
+                                    min="0"
+                                    max="10"
+                                    low="3"
+                                    high="7"
+                                    optimum="9"
+                                    value="4"
+                                ></meter>
+                                <small>Medidor de satisfacción: 4/10 (4 = insatisfecho, 10 = muy satisfecho)</small>
+                            </div>
+
+                            <div class="campo-medidor">
+                                <label>Progreso de cumplimentación del formulario</label>
+                                <!-- progress - progreso de una tarea -->
+                                <progress
+                                    id="progreso-formulario"
+                                    max="100"
+                                    value="75"
+                                ></progress>
+                                <small>75% completado</small>
+                            </div>
+
+                        </fieldset>
+
+                        <!-- ==========================================
+                             FIELDSET 6: CONDICIONES Y PRIVACIDAD
+                             ========================================== -->
+                        <fieldset>
+                            <legend>&#9989; Condiciones y privacidad</legend>
+
+                            <div class="campo-completo">
+                                <label class="opcion-check">
+                                    <input type="checkbox" name="politica_privacidad" value="acepto" required>
+                                    He leído y acepto la <a href="#">Política de Privacidad</a> de TecnoCore
+                                    <span class="requerido">*</span>
+                                </label>
+                            </div>
+                            <div class="campo-completo">
+                                <label class="opcion-check">
+                                    <input type="checkbox" name="terminos" value="acepto" required>
+                                    Acepto los <a href="#">Términos y Condiciones</a> del servicio
+                                    <span class="requerido">*</span>
+                                </label>
+                            </div>
+                            <div class="campo-completo">
+                                <label class="opcion-check">
+                                    <input type="checkbox" name="newsletter" value="si">
+                                    Deseo recibir el boletín informativo con novedades y ofertas
+                                </label>
+                            </div>
+                            <div class="campo-completo">
+                                <label class="opcion-check">
+                                    <input type="checkbox" name="comunicaciones" value="si">
+                                    Autorizo el tratamiento de mis datos para comunicaciones comerciales
+                                </label>
+                            </div>
+
+                        </fieldset>
+
+                        <!-- Aviso campos obligatorios -->
+                        <p class="aviso-formulario">
+                            Los campos marcados con <strong style="color:#e74c3c;">*</strong> son obligatorios.
+                        </p>
+
+                        <!-- Botones de envío y reset -->
+                        <div class="zona-botones">
+                            <!-- button type="reset" - limpiar el formulario -->
+                            <button type="reset">&#10006; Limpiar formulario</button>
+                            <!-- button type="submit" - enviar el formulario -->
+                            <button type="submit">&#10003; Enviar solicitud</button>
+                        </div>
+
+                    </form>
+                    <!-- Fin form -->
+
+                </div>
+                <!-- Fin formulario-contacto -->
+
+                <!-- Pie de la sección -->
+                <footer class="pie-seccion">
+                    <p>TecnoCore &copy; 2025 &mdash; <a href="contacto.html">Contacto</a> &mdash; <a href="#">Aviso legal</a> &mdash; <a href="#">Política de privacidad</a></p>
+                </footer>
+
+            </section>
+
+            <!-- Barra lateral -->
+            <aside id="barra-lateral">
+
+                <div class="widget-aside banner-promo">
+                    <p>&#128222; También puedes<br>llamarnos al<br>91 234 56 78</p>
+                </div>
+
+                <div class="widget-aside">
+                    <h4>Información de contacto</h4>
+                    <div class="noticia-aside">
+                        <p>
+                            &#127968; Calle Tecnología, 42<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;28001 Madrid<br><br>
+                            &#128222; 91 234 56 78<br><br>
+                            &#128241; 600 123 456<br><br>
+                            &#9993; info@tecnocore.es
+                        </p>
+                    </div>
+                </div>
+
+                <div class="widget-aside">
+                    <h4>Horario de atención</h4>
+                    <div class="noticia-aside">
+                        <p>
+                            <strong>Lunes a viernes:</strong><br>
+                            09:00 &ndash; 18:00 h<br><br>
+                            <strong>Sábado:</strong><br>
+                            10:00 &ndash; 14:00 h<br><br>
+                            <strong>Soporte urgente 24/7</strong><br>
+                            (clientes con contrato Premium)
+                        </p>
+                        <a href="#" class="leer-mas">&#9654; Ver planes</a>
+                    </div>
+                </div>
+
+                <div class="widget-aside">
+                    <h4>Tiempo medio de respuesta</h4>
+                    <div class="noticia-aside">
+                        <p>Respondemos a todas las consultas en un plazo máximo de 24 horas laborables.</p>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+        <!-- Fin contenido-principal -->
+
+        <!-- PIE DE PÁGINA -->
+        <footer id="pie-pagina">
+            <div class="columna-footer">
+                <h4>TecnoCore</h4>
+                <p>Soluciones informáticas profesionales para empresas y particulares en toda España.</p>
+            </div>
+            <div class="columna-footer">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="#">Noticias</a></li>
+                    <li><a href="quienes-somos.html">Quiénes somos</a></li>
+                    <li><a href="#">Publicaciones</a></li>
+                    <li><a href="areas-actuacion.html">Áreas de actuación</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="columna-footer">
+                <h4>Contacto</h4>
+                <p>
+                    Calle Tecnología, 42<br>
+                    28001 Madrid<br>
+                    Tel: 91 234 56 78<br>
+                    info@tecnocore.es
+                </p>
+            </div>
+            <div class="columna-footer">
+                <h4>Horario</h4>
+                <p>
+                    Lunes a Viernes<br>
+                    09:00 &ndash; 18:00<br>
+                    Sábado<br>
+                    10:00 &ndash; 14:00
+                </p>
+            </div>
+            <div id="pie-inferior">
+                <p>Realizado por: <strong>Lucas Herrero García</strong> | CFGS ASIR 1&ordm; | Lenguaje de Marcas | &copy; 2026 TecnoCore</p>
+            </div>
+        </footer>
+
+    </div>
+    <!-- Fin contenedor -->
+
+</body>
+</html>
