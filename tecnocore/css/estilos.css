@@ -11,10 +11,10 @@
    ============================================================ */
 
 :root {
-    --color-primario:    #1a3a5c;   /* Azul marino principal */
-    --color-secundario:  #2980b9;   /* Azul medio */
-    --color-acento:      #e67e22;   /* Naranja acento */
-    --color-fondo:       #f4f6f9;   /* Fondo gris claro */
+    --color-primario:    #1a3a5c;
+    --color-secundario:  #2980b9;
+    --color-acento:      #e67e22;
+    --color-fondo:       #f4f6f9;
     --color-blanco:      #ffffff;
     --color-texto:       #2c3e50;
     --color-texto-suave: #7f8c8d;
@@ -29,7 +29,6 @@
     --max-ancho:         1280px;
 }
 
-/* Reset básico */
 * {
     margin: 0;
     padding: 0;
@@ -80,18 +79,29 @@ p {
 
 
 /* ============================================================
-   2. CONTENEDOR PRINCIPAL
+   2. CONTENEDORES PRINCIPALES
    ============================================================ */
 
+/* index.html usa #contenedor-principal */
+#contenedor-principal {
+    width: 100%;
+    max-width: var(--max-ancho);
+    margin: 0 auto;
+    background-color: var(--color-blanco);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* resto de páginas usan #contenedor */
 #contenedor {
     width: 100%;
     max-width: var(--max-ancho);
     margin: 0 auto;
     background-color: var(--color-blanco);
     box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
-    display: flex;
-    flex-direction: column;
     min-height: 100vh;
+    overflow: hidden;
 }
 
 
@@ -102,15 +112,30 @@ p {
 #cabecera-principal {
     background-color: var(--color-primario);
     color: var(--color-blanco);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     border-bottom: 4px solid var(--color-acento);
 }
 
+#area-logo {
+    flex-shrink: 0;
+}
+
+#info-contacto-cabecera {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+#info-contacto-cabecera p {
+    font-size: 0.9em;
+    color: #a8c4de;
+    margin-bottom: 4px;
+}
+
 /* Logo */
-#logo-area h1 {
+#area-logo h1 {
     font-family: var(--fuente-menu);
     font-size: 2.2em;
     letter-spacing: 1px;
@@ -126,7 +151,7 @@ p {
     color: var(--color-acento);
 }
 
-#logo-area .eslogan {
+.eslogan {
     font-size: 0.85em;
     color: #a8c4de;
     letter-spacing: 2px;
@@ -134,18 +159,7 @@ p {
     margin: 0;
 }
 
-/* Info de contacto en la cabecera */
-#info-contacto-header {
-    text-align: right;
-}
-
-#info-contacto-header p {
-    font-size: 0.9em;
-    color: #a8c4de;
-    margin-bottom: 4px;
-}
-
-/* Redes sociales en la cabecera */
+/* Redes sociales */
 .redes-sociales {
     display: flex;
     gap: 8px;
@@ -178,50 +192,50 @@ p {
    4. NAVEGACIÓN Y MENÚ DESPLEGABLE (CSS PURO)
    ============================================================ */
 
-#menu-principal {
+#menu-navegacion {
     background-color: var(--color-secundario);
     position: relative;
     z-index: 1000;
 }
 
-/* Lista principal del menú */
-#menu-principal > ul {
-    display: flex;
+#menu-navegacion > ul {
     margin: 0;
     padding: 0;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
-/* Ítems principales */
-#menu-principal > ul > li {
-    position: relative;   /* Necesario para posicionar el submenú */
+#menu-navegacion > ul > li {
+    display: inline-block;
+    position: relative;
 }
 
-/* Enlace principal del menú */
-#menu-principal > ul > li > a {
+#menu-navegacion > ul > li > a {
     display: block;
     color: var(--color-blanco);
     font-family: var(--fuente-menu);
     font-size: 0.88em;
     font-weight: bold;
-    padding: 14px 18px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    text-decoration: none;
+    padding: 14px 20px;
+    border-right: 1px solid rgba(255,255,255,0.1);
     transition: var(--transicion);
+    white-space: nowrap;
 }
 
-#menu-principal > ul > li > a:hover,
-#menu-principal > ul > li > a.activo {
+#menu-navegacion > ul > li > a:hover,
+#menu-navegacion > ul > li > a.activo {
     background-color: var(--color-primario);
     color: var(--color-acento);
 }
 
-/* ---- SUBMENÚ DESPLEGABLE ---- */
-/* Por defecto oculto */
-#menu-principal > ul > li > ul.submenu {
+/* Submenú desplegable */
+#menu-navegacion > ul > li > ul.sub-menu {
     display: none;
-    position: absolute;    /* Posicionado respecto al li padre */
-    top: 100%;             /* Justo debajo del ítem padre */
+    position: absolute;
+    top: 100%;
     left: 0;
     background-color: var(--color-primario);
     min-width: 200px;
@@ -230,23 +244,22 @@ p {
     z-index: 999;
 }
 
-/* Mostrar submenú al pasar el ratón por el ítem padre */
-#menu-principal > ul > li:hover > ul.submenu {
+#menu-navegacion > ul > li:hover > ul.sub-menu {
     display: block;
 }
 
-/* Ítems del submenú */
-#menu-principal > ul > li > ul.submenu > li > a {
+#menu-navegacion > ul > li > ul.sub-menu > li > a {
     display: block;
     color: #a8c4de;
     font-family: var(--fuente-menu);
     font-size: 0.82em;
     padding: 10px 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
     transition: var(--transicion);
 }
 
-#menu-principal > ul > li > ul.submenu > li > a:hover {
+#menu-navegacion > ul > li > ul.sub-menu > li > a:hover {
     background-color: var(--color-secundario);
     color: var(--color-blanco);
     padding-left: 26px;
@@ -259,26 +272,33 @@ p {
 
 #contenido-principal {
     display: flex;
-    gap: 0;
     align-items: flex-start;
+}
+
+#seccion-principal {
+    flex: 1;
+    min-width: 0;
+}
+
+#barra-lateral {
+    width: 300px;
+    min-width: 300px;
+    background-color: #f0f4f8;
+    border-left: 1px solid var(--color-borde);
+    padding: 20px 15px;
+    flex-shrink: 0;
 }
 
 
 /* ============================================================
-   6. SECCIÓN PRINCIPAL
+   6. BANNER HERO Y CONTENIDO INICIO
    ============================================================ */
 
-#seccion-principal {
-    flex: 1;
-    padding: 0;
-    min-width: 0;   /* Evita que el flex desborde */
-}
-
-/* Cabecera de la sección - Banner Hero */
 .cabecera-seccion {
     width: 100%;
 }
 
+#banner-heroe,
 #banner-hero {
     background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
     color: var(--color-blanco);
@@ -288,6 +308,7 @@ p {
     overflow: hidden;
 }
 
+#banner-heroe::before,
 #banner-hero::before {
     content: '';
     position: absolute;
@@ -299,6 +320,7 @@ p {
     border-radius: 50%;
 }
 
+#banner-heroe h2,
 #banner-hero h2 {
     font-size: 2em;
     color: var(--color-blanco);
@@ -306,6 +328,7 @@ p {
     text-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 
+#banner-heroe p,
 #banner-hero p {
     font-size: 1.1em;
     color: #cde3f5;
@@ -313,6 +336,7 @@ p {
 }
 
 /* Botón de llamada a la acción */
+.boton-accion,
 .boton-cta {
     display: inline-block;
     background-color: var(--color-acento);
@@ -327,6 +351,7 @@ p {
     box-shadow: 0 4px 12px rgba(230, 126, 34, 0.4);
 }
 
+.boton-accion:hover,
 .boton-cta:hover {
     background-color: #cf6d17;
     color: var(--color-blanco);
@@ -354,13 +379,13 @@ p {
     text-align: justify;
 }
 
-/* Publicaciones */
-#publicaciones {
+/* Publicaciones recientes */
+#publicaciones-recientes {
     padding: 25px 40px;
     border-bottom: 1px solid var(--color-borde);
 }
 
-#publicaciones h3 {
+#publicaciones-recientes h3 {
     font-size: 1.15em;
     color: var(--color-primario);
     margin-bottom: 15px;
@@ -368,7 +393,7 @@ p {
     letter-spacing: 1px;
 }
 
-#publicaciones ul li {
+#publicaciones-recientes ul li {
     padding: 10px 0;
     border-bottom: 1px dashed var(--color-borde);
     display: flex;
@@ -376,23 +401,24 @@ p {
     gap: 10px;
 }
 
-.icono-pub {
-    color: var(--color-acento);
-    font-size: 0.8em;
-}
-
-#publicaciones ul li a {
+#publicaciones-recientes ul li a {
     color: var(--color-texto);
     font-size: 0.95em;
     transition: var(--transicion);
 }
 
-#publicaciones ul li a:hover {
+#publicaciones-recientes ul li a:hover {
     color: var(--color-acento);
     padding-left: 5px;
 }
 
-/* Pie de la sección */
+.icono-publicacion {
+    color: var(--color-acento);
+    font-size: 0.8em;
+    flex-shrink: 0;
+}
+
+/* Pie de sección */
 .pie-seccion {
     background-color: #eef1f5;
     padding: 14px 40px;
@@ -406,15 +432,8 @@ p {
    7. BARRA LATERAL (ASIDE)
    ============================================================ */
 
-#barra-lateral {
-    width: 300px;
-    min-width: 300px;
-    background-color: #f0f4f8;
-    border-left: 1px solid var(--color-borde);
-    padding: 20px 15px;
-}
-
-/* Widget genérico del aside */
+/* Widget genérico */
+.widget-lateral,
 .widget-aside {
     background-color: var(--color-blanco);
     border-radius: var(--radio-borde);
@@ -424,6 +443,7 @@ p {
     border-top: 3px solid var(--color-secundario);
 }
 
+.widget-lateral h4,
 .widget-aside h4 {
     font-size: 1em;
     color: var(--color-primario);
@@ -432,6 +452,7 @@ p {
 }
 
 /* Banner promocional */
+.banner-promocional,
 .banner-promo {
     background: linear-gradient(135deg, #e8f4fd, #d1e9f7);
     border-top: 3px solid var(--color-acento);
@@ -443,8 +464,7 @@ p {
     font-family: var(--fuente-menu);
 }
 
-/* Imagen de noticia en aside */
-
+.noticia-lateral p,
 .noticia-aside p {
     font-size: 0.82em;
     color: var(--color-texto-suave);
@@ -472,20 +492,21 @@ p {
     background-color: var(--color-footer);
     color: #8fa8bf;
     padding: 40px 30px 0 30px;
-    margin-top: auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 30px;
     border-top: 4px solid var(--color-acento);
     width: 100%;
+    clear: both;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
 }
 
-.columna-footer {
+.columna-pie {
     flex: 1;
     min-width: 180px;
+    padding: 0 15px 30px 15px;
 }
 
-.columna-footer h4 {
+.columna-pie h4 {
     color: var(--color-blanco);
     font-family: var(--fuente-menu);
     font-size: 0.95em;
@@ -493,45 +514,91 @@ p {
     letter-spacing: 1px;
     margin-bottom: 15px;
     padding-bottom: 8px;
-    border-bottom: 2px solid var(--color-acento);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 
-.columna-footer p {
+.columna-pie p {
     font-size: 0.85em;
     line-height: 1.8;
     color: #8fa8bf;
 }
 
-.columna-footer ul li {
+.columna-pie ul li {
     margin-bottom: 8px;
 }
 
-.columna-footer ul li a {
+.columna-pie ul li a {
     color: #8fa8bf;
     font-size: 0.85em;
     transition: var(--transicion);
 }
 
-.columna-footer ul li a:hover {
+.columna-pie ul li a:hover {
     color: var(--color-acento);
     padding-left: 6px;
 }
 
 /* Barra inferior del footer */
 #pie-inferior {
-    width: calc(100% + 60px);
+    width: 100%;
     background-color: #080f18;
-    margin: 30px -30px 0 -30px;
     padding: 14px 30px;
     text-align: center;
     font-size: 0.82em;
     color: #5a7a96;
     font-family: var(--fuente-menu);
+    margin: 0 -30px;
+    width: calc(100% + 60px);
 }
 
 
 /* ============================================================
-   9. PÁGINA: QUIÉNES SOMOS
+   9. PÁGINAS INTERIORES - CABECERA Y BREADCRUMB
+   ============================================================ */
+
+.cabecera-interior {
+    background: linear-gradient(135deg, var(--color-primario) 0%, #2c5f8a 100%);
+    padding: 35px 40px;
+    color: var(--color-blanco);
+    border-bottom: 4px solid var(--color-acento);
+}
+
+.cabecera-interior h2 {
+    color: var(--color-blanco);
+    font-size: 1.8em;
+    margin-bottom: 6px;
+}
+
+.cabecera-interior p {
+    color: #a8c4de;
+    margin: 0;
+    font-size: 0.95em;
+}
+
+.ruta-nav {
+    background-color: #eef1f5;
+    padding: 10px 40px;
+    font-size: 0.82em;
+    font-family: var(--fuente-menu);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.ruta-nav a {
+    color: var(--color-secundario);
+}
+
+.ruta-nav a:hover {
+    color: var(--color-acento);
+}
+
+.ruta-nav span {
+    color: var(--color-texto-suave);
+    margin: 0 6px;
+}
+
+
+/* ============================================================
+   10. PÁGINA: QUIÉNES SOMOS
    ============================================================ */
 
 .pagina-interior {
@@ -546,7 +613,6 @@ p {
     margin-bottom: 30px;
 }
 
-/* Sección de presentación de empresa */
 .empresa-presentacion {
     display: flex;
     gap: 35px;
@@ -561,14 +627,13 @@ p {
     background: linear-gradient(135deg, #c0d4e8 0%, #a0bcda 100%);
     border-radius: var(--radio-borde);
     border: 3px solid var(--color-borde);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-texto-suave);
-    font-family: var(--fuente-menu);
-    font-size: 0.85em;
-    text-align: center;
-    padding: 20px;
+    overflow: hidden;
+}
+
+.empresa-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .empresa-texto p {
@@ -586,7 +651,7 @@ p {
 
 .miembro-equipo {
     flex: 1;
-    min-width: 160px;
+    min-width: 140px;
     background-color: var(--color-blanco);
     border-radius: var(--radio-borde);
     padding: 20px;
@@ -658,10 +723,9 @@ p {
 
 
 /* ============================================================
-   10. PÁGINA: ÁREAS DE ACTUACIÓN
+   11. PÁGINA: ÁREAS DE ACTUACIÓN
    ============================================================ */
 
-/* Cuadrícula de servicios */
 .servicios-grid {
     display: flex;
     flex-wrap: wrap;
@@ -671,7 +735,7 @@ p {
 
 .servicio-card {
     flex: 1;
-    min-width: 240px;
+    min-width: 220px;
     background-color: var(--color-blanco);
     border-radius: var(--radio-borde);
     padding: 30px 25px;
@@ -752,7 +816,7 @@ p {
 
 
 /* ============================================================
-   11. PÁGINA: FORMULARIO DE CONTACTO
+   12. PÁGINA: FORMULARIO DE CONTACTO
    ============================================================ */
 
 #formulario-contacto {
@@ -767,7 +831,6 @@ p {
     margin-bottom: 30px;
 }
 
-/* Formulario */
 .formulario {
     background-color: var(--color-blanco);
     border-radius: var(--radio-borde);
@@ -775,7 +838,6 @@ p {
     overflow: hidden;
 }
 
-/* Fieldset - agrupaciones del formulario */
 fieldset {
     border: none;
     padding: 25px 30px;
@@ -799,7 +861,6 @@ legend {
     margin-bottom: 20px;
 }
 
-/* Grupos de campos */
 .grupo-campo {
     display: flex;
     flex-wrap: wrap;
@@ -821,7 +882,6 @@ legend {
     margin-bottom: 18px;
 }
 
-/* Etiquetas */
 label {
     font-family: var(--fuente-menu);
     font-size: 0.85em;
@@ -835,7 +895,6 @@ label span.requerido {
     margin-left: 3px;
 }
 
-/* Inputs de texto, email, tel, number, date, etc. */
 input[type="text"],
 input[type="email"],
 input[type="tel"],
@@ -884,7 +943,6 @@ select {
     cursor: pointer;
 }
 
-/* Input tipo color */
 input[type="color"] {
     width: 48px;
     height: 36px;
@@ -895,14 +953,12 @@ input[type="color"] {
     background-color: #fafbfc;
 }
 
-/* Input tipo range */
 input[type="range"] {
     width: 100%;
     accent-color: var(--color-secundario);
     cursor: pointer;
 }
 
-/* Input tipo file */
 input[type="file"] {
     font-family: var(--fuente-menu);
     font-size: 0.85em;
@@ -921,7 +977,6 @@ input[type="file"]:hover {
     background-color: #e8f4fd;
 }
 
-/* Checkboxes y radios */
 .opciones-check,
 .opciones-radio {
     display: flex;
@@ -947,7 +1002,6 @@ input[type="file"]:hover {
     cursor: pointer;
 }
 
-/* Meter y Progress */
 .campo-medidor {
     margin-bottom: 18px;
 }
@@ -979,7 +1033,6 @@ progress::-webkit-progress-value {
     border-radius: var(--radio-borde);
 }
 
-/* Output */
 output {
     display: inline-block;
     font-family: var(--fuente-menu);
@@ -994,7 +1047,6 @@ output {
     text-align: center;
 }
 
-/* Botones */
 .zona-botones {
     display: flex;
     gap: 15px;
@@ -1045,7 +1097,6 @@ button[type="reset"]:hover {
     color: #e74c3c;
 }
 
-/* Aviso de campo requerido */
 .aviso-formulario {
     font-size: 0.8em;
     color: var(--color-texto-suave);
@@ -1054,96 +1105,40 @@ button[type="reset"]:hover {
     border-top: 1px solid var(--color-borde);
 }
 
-/* Cabecera de páginas interiores */
-.cabecera-interior {
-    background: linear-gradient(135deg, var(--color-primario) 0%, #2c5f8a 100%);
-    padding: 35px 40px;
-    color: var(--color-blanco);
-    border-bottom: 4px solid var(--color-acento);
-}
-
-.cabecera-interior h2 {
-    color: var(--color-blanco);
-    font-size: 1.8em;
-    margin-bottom: 6px;
-}
-
-.cabecera-interior p {
-    color: #a8c4de;
-    margin: 0;
-    font-size: 0.95em;
-}
-
-/* Breadcrumb / ruta de navegación */
-.ruta-nav {
-    background-color: #eef1f5;
-    padding: 10px 40px;
-    font-size: 0.82em;
-    font-family: var(--fuente-menu);
-    border-bottom: 1px solid var(--color-borde);
-}
-
-.ruta-nav a {
-    color: var(--color-secundario);
-}
-
-.ruta-nav a:hover {
-    color: var(--color-acento);
-}
-
-.ruta-nav span {
-    color: var(--color-texto-suave);
-    margin: 0 6px;
-}
-
 
 /* ============================================================
-   12. ANIMACIONES Y TRANSICIONES CSS
+   13. ANIMACIONES
    ============================================================ */
 
-/* Animación entrada del banner */
 @keyframes aparecerArriba {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
+#banner-heroe h2,
 #banner-hero h2,
+#banner-heroe p,
 #banner-hero p,
+.boton-accion,
 .boton-cta {
     animation: aparecerArriba 0.6s ease forwards;
 }
 
+#banner-heroe p,
 #banner-hero p {
     animation-delay: 0.2s;
 }
 
+.boton-accion,
 .boton-cta {
     animation-delay: 0.4s;
 }
 
-/* Animación de las tarjetas de servicio */
 @keyframes aparecer {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-.servicio-card {
-    animation: aparecer 0.5s ease forwards;
-}
-
-/* Pseudo-clases en los enlaces del pie de sección */
 .pie-seccion a:link    { color: var(--color-secundario); }
 .pie-seccion a:visited { color: var(--color-texto-suave); }
 .pie-seccion a:hover   { color: var(--color-acento); }
@@ -1151,115 +1146,22 @@ button[type="reset"]:hover {
 
 
 /* ============================================================
-   13. MEDIA QUERIES - DISEÑO RESPONSIVE
+   14. MEDIA QUERIES - RESPONSIVE
    ============================================================ */
 
 
 /* --------------------------------------------------------
-   13.1 PANTALLAS GRANDES - MÁS DE 1300px
-   El contenedor tiene un ancho fijo máximo centrado
+   14.1 TABLET HORIZONTAL - hasta 992px
+   El aside baja debajo de la sección principal
    -------------------------------------------------------- */
-@media (min-width: 1300px) {
+@media (max-width: 992px) {
 
-    #contenedor {
-        max-width: 1280px;
-        margin: 20px auto;
-        box-shadow: 0 0 50px rgba(0, 0, 0, 0.15);
-    }
-
-    #cabecera-principal {
-        padding: 22px 40px;
-    }
-
-    #logo-area h1 {
-        font-size: 2.6em;
-    }
-
-    #menu-principal > ul > li > a {
-        padding: 15px 22px;
-        font-size: 0.9em;
-    }
-
-    #barra-lateral {
-        width: 320px;
-        min-width: 320px;
-    }
-
-    .articulo-descripcion {
-        padding: 40px 50px 25px 50px;
-    }
-}
-
-
-/* --------------------------------------------------------
-   13.2 TABLET HORIZONTAL - 992px a 1299px
-   Layout de dos columnas pero más compacto
-   -------------------------------------------------------- */
-@media (min-width: 992px) and (max-width: 1299px) {
-
-    #contenedor {
-        max-width: 100%;
-        margin: 0;
-    }
-
-    #barra-lateral {
-        width: 260px;
-        min-width: 260px;
-    }
-
-    #logo-area h1 {
-        font-size: 1.9em;
-    }
-
-    #info-contacto-header p {
-        font-size: 0.82em;
-    }
-
-    #menu-principal > ul > li > a {
-        padding: 13px 14px;
-        font-size: 0.82em;
-    }
-
-    #banner-hero {
-        padding: 45px 30px;
-    }
-
-    #banner-hero h2 {
-        font-size: 1.7em;
-    }
-
-    .articulo-descripcion {
-        padding: 28px 30px 18px 30px;
-    }
-
-    #publicaciones {
-        padding: 20px 30px;
-    }
-
-    .empresa-foto {
-        width: 260px;
-        min-width: 260px;
-    }
-
-    .servicios-grid {
-        gap: 18px;
-    }
-
-    .servicio-card {
-        min-width: 200px;
-    }
-}
-
-
-/* --------------------------------------------------------
-   13.3 TABLET VERTICAL - 768px a 991px
-   El aside pasa a estar debajo de la sección
-   -------------------------------------------------------- */
-@media (min-width: 768px) and (max-width: 991px) {
-
-    /* Layout de una columna */
     #contenido-principal {
         flex-direction: column;
+    }
+
+    #seccion-principal {
+        width: 100%;
     }
 
     #barra-lateral {
@@ -1273,13 +1175,20 @@ button[type="reset"]:hover {
         padding: 20px;
     }
 
+    .widget-lateral,
     .widget-aside {
         flex: 1;
         min-width: 200px;
         margin-bottom: 0;
     }
 
-    /* Cabecera en columna */
+    .banner-promocional,
+    .banner-promo {
+        width: 100%;
+        flex: none;
+    }
+
+    /* Cabecera */
     #cabecera-principal {
         flex-direction: column;
         text-align: center;
@@ -1287,7 +1196,7 @@ button[type="reset"]:hover {
         padding: 20px;
     }
 
-    #info-contacto-header {
+    #info-contacto-cabecera {
         text-align: center;
     }
 
@@ -1295,33 +1204,34 @@ button[type="reset"]:hover {
         justify-content: center;
     }
 
-    /* Menú en tablet vertical */
-    #menu-principal > ul {
-        flex-wrap: wrap;
-    }
-
-    #menu-principal > ul > li > a {
+    /* Menú */
+    #menu-navegacion > ul > li > a {
         padding: 12px 14px;
         font-size: 0.82em;
     }
 
-    #logo-area h1 {
+    /* Logo */
+    #area-logo h1 {
         font-size: 2em;
     }
 
+    /* Hero */
+    #banner-heroe,
     #banner-hero {
         padding: 40px 25px;
     }
 
+    #banner-heroe h2,
     #banner-hero h2 {
         font-size: 1.6em;
     }
 
+    /* Contenido */
     .articulo-descripcion {
         padding: 25px 25px 15px 25px;
     }
 
-    #publicaciones {
+    #publicaciones-recientes {
         padding: 20px 25px;
     }
 
@@ -1333,7 +1243,7 @@ button[type="reset"]:hover {
     .empresa-foto {
         width: 100%;
         min-width: auto;
-        height: 200px;
+        height: 220px;
     }
 
     /* Áreas */
@@ -1341,16 +1251,9 @@ button[type="reset"]:hover {
         min-width: 200px;
     }
 
-    /* Formulario */
-    fieldset {
-        padding: 20px;
-    }
-
+    /* Páginas interiores */
+    .pagina-interior,
     #formulario-contacto {
-        padding: 25px;
-    }
-
-    .pagina-interior {
         padding: 25px;
     }
 
@@ -1361,212 +1264,46 @@ button[type="reset"]:hover {
     .ruta-nav {
         padding: 10px 25px;
     }
-}
-
-
-/* --------------------------------------------------------
-   13.4 TELÉFONO HORIZONTAL - 480px a 767px
-   Una sola columna, menú compacto
-   -------------------------------------------------------- */
-@media (min-width: 480px) and (max-width: 767px) {
-
-    /* Layout en columna */
-    #contenido-principal {
-        flex-direction: column;
-    }
-
-    /* Cabecera compacta */
-    #cabecera-principal {
-        flex-direction: column;
-        text-align: center;
-        gap: 12px;
-        padding: 15px 20px;
-    }
-
-    #logo-area h1 {
-        font-size: 1.7em;
-    }
-
-    #logo-area .eslogan {
-        font-size: 0.75em;
-    }
-
-    #info-contacto-header {
-        text-align: center;
-    }
-
-    .redes-sociales {
-        justify-content: center;
-    }
-
-    /* Menú en teléfono horizontal */
-    #menu-principal > ul {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    #menu-principal > ul > li > a {
-        padding: 10px 12px;
-        font-size: 0.78em;
-    }
-
-    /* Los submenús se muestran estáticos en móvil */
-    #menu-principal > ul > li > ul.submenu {
-        display: none;  /* Ocultos en móvil para no ocupar espacio */
-    }
-
-    /* Hero más pequeño */
-    #banner-hero {
-        padding: 30px 20px;
-    }
-
-    #banner-hero h2 {
-        font-size: 1.4em;
-    }
-
-    #banner-hero p {
-        font-size: 0.95em;
-    }
-
-    .boton-cta {
-        padding: 10px 24px;
-        font-size: 0.88em;
-    }
-
-    /* Contenido */
-    .articulo-descripcion,
-    #publicaciones,
-    .pagina-interior,
-    #formulario-contacto {
-        padding: 20px;
-    }
-
-    /* Aside en fila */
-    #barra-lateral {
-        width: 100%;
-        min-width: auto;
-        border-left: none;
-        border-top: 2px solid var(--color-borde);
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        padding: 15px;
-    }
-
-    .widget-aside {
-        flex: 1;
-        min-width: 200px;
-        margin-bottom: 0;
-    }
-
-    .banner-promo {
-        width: 100%;
-    }
 
     /* Footer */
     #pie-pagina {
-        padding: 25px 20px 0 20px;
-        gap: 20px;
+        padding: 30px 20px 0 20px;
     }
 
-    .columna-footer {
-        min-width: 140px;
+    .columna-pie {
+        min-width: 160px;
     }
 
-    /* Empresa */
-    .empresa-presentacion {
-        flex-direction: column;
-    }
-
-    .empresa-foto {
-        width: 100%;
-        min-width: auto;
-    }
-
-    /* Formulario */
-    fieldset {
-        padding: 15px;
-    }
-
-    .grupo-campo {
-        flex-direction: column;
-    }
-
-    .zona-botones {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    button[type="submit"],
-    button[type="reset"] {
-        width: 100%;
-        text-align: center;
-    }
-
-    .tabla-precios {
-        font-size: 0.78em;
-    }
-
-    .tabla-precios th,
-    .tabla-precios td {
-        padding: 8px 10px;
-    }
-
-    /* Cabecera interior */
-    .cabecera-interior {
-        padding: 25px 20px;
-    }
-
-    .cabecera-interior h2 {
-        font-size: 1.5em;
-    }
-
-    .ruta-nav {
-        padding: 8px 20px;
+    #pie-inferior {
+        width: calc(100% + 40px);
+        margin: 0 -20px;
     }
 }
 
 
 /* --------------------------------------------------------
-   13.5 TELÉFONO VERTICAL - MENOS DE 479px
-   Diseño completamente apilado, texto reducido
+   14.2 MÓVIL - hasta 576px
+   Una sola columna, menú apilado
    -------------------------------------------------------- */
-@media (max-width: 479px) {
-
-    /* Contenedor */
-    #contenedor {
-        width: 100%;
-    }
+@media (max-width: 576px) {
 
     /* Cabecera */
     #cabecera-principal {
-        flex-direction: column;
-        text-align: center;
+        padding: 15px;
         gap: 10px;
-        padding: 12px 15px;
-        border-bottom-width: 3px;
     }
 
-    #logo-area h1 {
-        font-size: 1.5em;
+    #area-logo h1 {
+        font-size: 1.7em;
     }
 
-    #logo-area .eslogan {
-        font-size: 0.72em;
+    .eslogan {
+        font-size: 0.75em;
         letter-spacing: 1px;
     }
 
-    #info-contacto-header {
-        text-align: center;
-    }
-
-    #info-contacto-header p {
+    #info-contacto-cabecera p {
         font-size: 0.8em;
-    }
-
-    .redes-sociales {
-        justify-content: center;
-        gap: 6px;
     }
 
     .redes-sociales a {
@@ -1576,48 +1313,54 @@ button[type="reset"]:hover {
         font-size: 0.72em;
     }
 
-    /* Menú: apilado verticalmente */
-    #menu-principal > ul {
+    /* Menú apilado verticalmente */
+    #menu-navegacion > ul {
         flex-direction: column;
     }
 
-    #menu-principal > ul > li > a {
+    #menu-navegacion > ul > li {
+        display: block;
+        width: 100%;
+    }
+
+    #menu-navegacion > ul > li > a {
         padding: 11px 15px;
         font-size: 0.85em;
         border-right: none;
         border-bottom: 1px solid rgba(255,255,255,0.1);
+        text-align: left;
     }
 
-    #menu-principal > ul > li:hover > ul.submenu {
-        display: none;  /* Sin submenús en móvil vertical */
-    }
-
-    /* Layout */
-    #contenido-principal {
-        flex-direction: column;
+    /* Submenús ocultos en móvil */
+    #menu-navegacion > ul > li:hover > ul.sub-menu {
+        display: none;
     }
 
     /* Hero */
+    #banner-heroe,
     #banner-hero {
-        padding: 25px 15px;
+        padding: 30px 15px;
     }
 
+    #banner-heroe h2,
     #banner-hero h2 {
-        font-size: 1.25em;
+        font-size: 1.3em;
     }
 
+    #banner-heroe p,
     #banner-hero p {
+        font-size: 0.9em;
+    }
+
+    .boton-accion,
+    .boton-cta {
+        display: block;
+        text-align: center;
+        padding: 10px 20px;
         font-size: 0.88em;
     }
 
-    .boton-cta {
-        padding: 10px 20px;
-        font-size: 0.85em;
-        display: block;
-        text-align: center;
-    }
-
-    /* Contenido principal */
+    /* Contenido */
     .articulo-descripcion {
         padding: 18px 15px;
     }
@@ -1626,38 +1369,27 @@ button[type="reset"]:hover {
         font-size: 1.25em;
     }
 
-    #publicaciones {
+    #publicaciones-recientes {
         padding: 18px 15px;
     }
 
-    #publicaciones ul li {
+    #publicaciones-recientes ul li {
         flex-direction: column;
         align-items: flex-start;
         gap: 4px;
     }
 
-    /* Aside */
+    /* Aside en columna */
     #barra-lateral {
-        width: 100%;
-        min-width: auto;
-        border-left: none;
-        border-top: 2px solid var(--color-borde);
+        flex-direction: column;
         padding: 15px;
-        flex-direction: column;
+        gap: 12px;
     }
 
-    /* Footer */
-    #pie-pagina {
-        flex-direction: column;
-        padding: 20px 15px 0 15px;
-        gap: 20px;
-    }
-
-    #pie-inferior {
-        width: calc(100% + 30px);
-        margin: 20px -15px 0 -15px;
-        padding: 12px 15px;
-        font-size: 0.75em;
+    .widget-lateral,
+    .widget-aside {
+        min-width: auto;
+        width: 100%;
     }
 
     /* Páginas interiores */
@@ -1679,27 +1411,24 @@ button[type="reset"]:hover {
         font-size: 0.75em;
     }
 
-    /* Empresa */
+    /* Quiénes somos */
     .empresa-presentacion {
-        flex-direction: column;
         gap: 20px;
     }
 
     .empresa-foto {
-        width: 100%;
-        min-width: auto;
-        height: 160px;
-    }
-
-    .equipo-grid {
-        gap: 12px;
+        height: 180px;
     }
 
     .miembro-equipo {
         min-width: 130px;
     }
 
-    /* Servicios */
+    .valores-empresa {
+        flex-direction: column;
+    }
+
+    /* Áreas de actuación */
     .servicios-grid {
         flex-direction: column;
     }
@@ -1708,19 +1437,23 @@ button[type="reset"]:hover {
         min-width: auto;
     }
 
-    /* Tabla */
+    /* Tabla de precios - scroll horizontal */
     .tabla-precios {
-        font-size: 0.72em;
+        font-size: 0.75em;
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     .tabla-precios th,
     .tabla-precios td {
-        padding: 7px 8px;
+        padding: 8px 10px;
+        white-space: nowrap;
     }
 
     /* Formulario */
     fieldset {
-        padding: 12px;
+        padding: 15px;
     }
 
     legend {
@@ -1731,6 +1464,10 @@ button[type="reset"]:hover {
     .grupo-campo {
         flex-direction: column;
         gap: 12px;
+    }
+
+    .campo {
+        min-width: auto;
     }
 
     .opciones-check,
@@ -1749,5 +1486,25 @@ button[type="reset"]:hover {
     button[type="reset"] {
         width: 100%;
         text-align: center;
+    }
+
+    /* Footer en columna */
+    #pie-pagina {
+        flex-direction: column;
+        padding: 20px 15px 0 15px;
+        gap: 0;
+    }
+
+    .columna-pie {
+        min-width: auto;
+        width: 100%;
+        padding: 0 0 20px 0;
+    }
+
+    #pie-inferior {
+        width: calc(100% + 30px);
+        margin: 0 -15px;
+        font-size: 0.75em;
+        padding: 12px 15px;
     }
 }

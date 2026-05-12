@@ -14,17 +14,17 @@
     <!-- ================================================
          CONTENEDOR PRINCIPAL
          ================================================ -->
-    <div id="contenedor">
+    <div id="contenedor-principal">
 
         <!-- ================================================
              CABECERA PRINCIPAL
              ================================================ -->
         <header id="cabecera-principal">
-            <div id="logo-area">
+            <div id="area-logo">
                 <h1><span class="logo-tecno">Tecno</span><span class="logo-core">Core</span></h1>
                 <p class="eslogan">Soluciones Informáticas</p>
             </div>
-            <div id="info-contacto-header">
+            <div id="info-contacto-cabecera">
                 <p>&#9742; 91 234 56 78</p>
                 <p>&#9993; info@tecnocore.es</p>
                 <div class="redes-sociales">
@@ -39,15 +39,14 @@
         <!-- ================================================
              NAVEGACIÓN PRINCIPAL CON MENÚ DESPLEGABLE CSS
              ================================================ -->
-        <nav id="menu-principal">
+        <nav id="menu-navegacion">
             <ul>
                 <li>
                     <a href="index.html" class="activo">Inicio</a>
                 </li>
                 <li>
                     <a href="#">Noticias</a>
-                    <!-- Submenú desplegable (CSS puro con :hover) -->
-                    <ul class="submenu">
+                    <ul class="sub-menu">
                         <li><a href="#">Últimas noticias</a></li>
                         <li><a href="#">Sector tecnológico</a></li>
                         <li><a href="#">Ciberseguridad</a></li>
@@ -58,7 +57,7 @@
                 </li>
                 <li>
                     <a href="#">Publicaciones</a>
-                    <ul class="submenu">
+                    <ul class="sub-menu">
                         <li><a href="#">Blog técnico</a></li>
                         <li><a href="#">Guías y manuales</a></li>
                         <li><a href="#">Casos de éxito</a></li>
@@ -69,7 +68,7 @@
                 </li>
                 <li>
                     <a href="#">Localización</a>
-                    <ul class="submenu">
+                    <ul class="sub-menu">
                         <li><a href="#">Sede Madrid</a></li>
                         <li><a href="#">Sede Barcelona</a></li>
                         <li><a href="#">Cómo llegar</a></li>
@@ -82,23 +81,20 @@
         </nav>
 
         <!-- ================================================
-             ZONA DE CONTENIDO PRINCIPAL (SECTION + ASIDE)
+             ZONA DE CONTENIDO PRINCIPAL 
              ================================================ -->
         <div id="contenido-principal">
 
-            <!-- Sección principal -->
             <section id="seccion-principal">
 
-                <!-- Cabecera de la sección: banner hero -->
                 <header class="cabecera-seccion">
-                    <div id="banner-hero">
+                    <div id="banner-heroe">
                         <h2>Soluciones tecnológicas para tu empresa</h2>
                         <p>Expertos en administración de sistemas, redes y ciberseguridad</p>
-                        <a href="contacto.html" class="boton-cta">Solicita información</a>
+                        <a href="contacto.html" class="boton-accion">Solicita información</a>
                     </div>
                 </header>
 
-                <!-- Artículo principal -->
                 <article class="articulo-descripcion">
                     <h2>Bienvenidos a TecnoCore</h2>
                     <p>TecnoCore es una empresa española especializada en soluciones informáticas empresariales con sede en Madrid. Contamos con un equipo de profesionales certificados con más de 15 años de experiencia en el sector de las tecnologías de la información.</p>
@@ -106,88 +102,82 @@
                     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit.</p>
                 </article>
 
-                <!-- Publicaciones recientes -->
-                <div id="publicaciones">
+                <div id="publicaciones-recientes">
                     <h3>Publicaciones recientes</h3>
                     <ul>
                         <li>
-                            <span class="icono-pub">&#9658;</span>
+                            <span class="icono-publicacion">&#9658;</span>
                             <a href="#">Nueva normativa de protección de datos para empresas tecnológicas 2025</a>
                         </li>
                         <li>
-                            <span class="icono-pub">&#9658;</span>
+                            <span class="icono-publicacion">&#9658;</span>
                             <a href="#">Guía completa de configuración de servidores Linux en entornos empresariales</a>
                         </li>
                         <li>
-                            <span class="icono-pub">&#9658;</span>
+                            <span class="icono-publicacion">&#9658;</span>
                             <a href="#">Mejores prácticas en ciberseguridad para pymes españolas</a>
                         </li>
                         <li>
-                            <span class="icono-pub">&#9658;</span>
+                            <span class="icono-publicacion">&#9658;</span>
                             <a href="#">Virtualización con VMware: ventajas para la infraestructura corporativa</a>
                         </li>
                     </ul>
                 </div>
 
             </section>
-            <!-- Fin section -->
 
-            <!-- Barra lateral -->
+
             <aside id="barra-lateral">
 
-                <!-- Banner promocional -->
-                <div class="widget-aside banner-promo">
+                <div class="widget-lateral banner-promocional">
                     <p>&#127381; Oferta especial<br>Soporte premium<br>-20% este mes</p>
                 </div>
 
-                <!-- Noticias del aside -->
-                <div class="widget-aside">
+                <div class="widget-lateral">
                     <h4>Titular noticia</h4>
-                    <div class="noticia-aside">
+                    <div class="noticia-lateral">
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna.</p>
                         <a href="#" class="leer-mas">&#9660; Leer más</a>
                     </div>
                 </div>
 
-                <div class="widget-aside">
+                <div class="widget-lateral">
                     <h4>Titular noticia</h4>
-                    <div class="noticia-aside">
+                    <div class="noticia-lateral">
                         <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
                         <a href="#" class="leer-mas">&#9660; Leer más</a>
                     </div>
                 </div>
 
-                <div class="widget-aside">
+                <div class="widget-lateral">
                     <h4>Titular noticia</h4>
-                    <div class="noticia-aside">
+                    <div class="noticia-lateral">
                         <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur.</p>
                         <a href="#" class="leer-mas">&#9660; Leer más</a>
                     </div>
                 </div>
 
-                <div class="widget-aside">
+                <div class="widget-lateral">
                     <h4>Titular noticia</h4>
-                    <div class="noticia-aside">
+                    <div class="noticia-lateral">
                         <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
                         <a href="#" class="leer-mas">&#9660; Leer más</a>
                     </div>
                 </div>
 
             </aside>
-            <!-- Fin aside -->
 
         </div>
-        <!-- Fin contenido-principal -->
 
         <!-- ================================================
              PIE DE PÁGINA
              ================================================ -->
         <footer id="pie-pagina">
-            <div class="columna-footer">
+            <div class="columna-pie">
                 <h4>TecnoCore</h4>
                 <p>Soluciones informáticas profesionales para empresas y particulares en toda España.</p>
             </div>
-            <div class="columna-footer">
+            <div class="columna-pie">
                 <h4>Navegación</h4>
                 <ul>
                     <li><a href="index.html">Inicio</a></li>
@@ -198,7 +188,7 @@
                     <li><a href="contacto.html">Contacto</a></li>
                 </ul>
             </div>
-            <div class="columna-footer">
+            <div class="columna-pie">
                 <h4>Contacto</h4>
                 <p>
                     Calle Tecnología, 42<br>
@@ -207,7 +197,7 @@
                     info@tecnocore.es
                 </p>
             </div>
-            <div class="columna-footer">
+            <div class="columna-pie">
                 <h4>Horario</h4>
                 <p>
                     Lunes a Viernes<br>
@@ -217,12 +207,11 @@
                 </p>
             </div>
             <div id="pie-inferior">
-                <p>Realizado por: <strong>Lucas Herrero García</strong> | CFGS ASIR 1&ordm; | Lenguaje de Marcas | &copy; 2026 TecnoCore</p>
+                <p>Realizado por: <strong>Lucas Herrero García</strong> | 1º ASIR; | Lenguaje de Marcas | 2026 TecnoCore</p>
             </div>
         </footer>
 
     </div>
-    <!-- Fin contenedor -->
 
 </body>
 </html>
